@@ -25,7 +25,8 @@ PII masking is a limited heuristic. Synthetic data only for the demo. Receipt co
 
 ## Deployment status & trying KinGuard
 
-> **Current deployment status:** API credentials and deployment are pending. Legacy URLs and handset notes are unverified historical references, not an active demo. Use the local setup below with synthetic data.
+> **Live Hosted Demo (Railway):** [`https://kinguard-production-00aa1454.up.railway.app/app`](https://kinguard-production-00aa1454.up.railway.app/app) · **Health:** [`https://kinguard-production-00aa1454.up.railway.app/api/healthz`](https://kinguard-production-00aa1454.up.railway.app/api/healthz)
+> See [`infra/DEPLOYED.md`](infra/DEPLOYED.md) for verified endpoints and runtime mode (`KINGUARD_STORE_BACKEND=memory`, simulated TPA, Razorpay Test Mode, Firebase AI Logic + production App Check). Use synthetic data only.
 
 **1. Offline, with no Google Cloud project and no model access (recommended verification path):**
 
@@ -55,6 +56,7 @@ curl -s $URL/api/cases/$CASE/verify | jq
 
 **3. Optional WhatsApp sandbox (self-configured Twilio):** When `KINGUARD_WHATSAPP_MODE=twilio` is configured in your own deployment, sending `START` assigns an isolated synthetic family with three roles on one handset (parent, son, neighbour), while any unknown number sending anything else receives a notice that its message was not stored. Configure your own sender; no active shared sandbox is provided.
 
+**Live Demo:** `https://kinguard-production-00aa1454.up.railway.app/app` ·
 **Local Dashboard:** `http://127.0.0.1:8080/app` ·
 **Health:** `http://127.0.0.1:8080/api/healthz`
 
